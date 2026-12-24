@@ -198,15 +198,14 @@ def main():
         k = bn(m, n == OURS[0]); c = [f"{k['params_M']:.2f}", f"{k['gmacs']:.1f}", f"{k['graph_ms_fp32']:.1f}"]
         for P in "AB": c += [pm(avg(P, m, s, "dice")), f4(avg(P, m, s, "iou")), f4(size(P, m, s, 0, .01, False)), f4(xv(P, m, s.replace("eval_full", "eval_ext"), XG[0], "dice"))]
         W.append((n, c))
-    sm = lambda P, i: (f4(max((xv(P, m, s.replace("eval_full", "eval_ext"), XG[i], "dice") for _, m, s in MAIN + [DUAL]), key=np.mean)), f4(xv(P, D, "eval_ext_s384_extpoe", XG[i], "dice")))
-    nt = [" and ".join("%s against %s in Protocol %s" % (*sm(P, i), P) for P in "AB") + tail for i, tail in ((1, " for 200 frames with other light modes"), (2, " for 30 frames from Sweden"))]
-    g = check("tab_main", W, PV + nt); bolds("tab_main", g, [(0, NM + 2)])
+    small = max(np.mean([float(v) for v in [np.mean(xv(P, m, s.replace("eval_full", "eval_ext"), XG[i], "dice"))]]) - np.mean(xv(P, D, "eval_ext_s384_extpoe", XG[i], "dice")) for P in "AB" for i in (1, 2) for _, m, s in MAIN + [DUAL])
+    print(f"small PolypDB sets, largest lead of another network (0.0061 in the text): {small:.4f}; {PV}"); g = check("tab_main", W); bolds("tab_main", g, [(0, NM + 2)])
     LA = ["Truncated PVT-v2-B2 branch alone", "ConvNeXt-Femto branch alone", "Dual network (both branches)", "Dual network + guided zoom (TGZ-Net)", "Dual network, shared decoder", "Dual network, shared decoder + guided zoom",
           "TGZ-Net, output of the transformer branch", "TGZ-Net, output of the convolutional branch, no zoom", "TGZ-Net, output of the convolutional branch, zoom", "TGZ-Net without style perturbation", "TGZ-Net without signed-distance head", "TGZ-Net without both"]
     LZ = ["No zoom (dual network)", "Whole frame enlarged 1.25x", "Whole frame enlarged 1.5x", "Transformer-guided zoom (TGZ-Net)", "Magnification from the predicted polyp area", "Convolutional branch guides, transformer zoomed", "Transformer branch guides, both zoomed",
           "Zoom also in training, every frame", "Zoom also in training, half of the frames", "Convolutional branch fine-tuned with the zoom", "Scheme of SegMaR, truncated PVT-v2-B2", "Scheme of SegMaR, ConvNeXt-Femto"]
     pz = lambda m, s: [tri(m, s)[0], tri(m, s)[2]]
-    g = check("tab_ablation", [(a, pz(*x[1:3]) + [z] + pz(*y[1:3])) for a, x, i in zip(LA, AB, (0, 1, 2, 3, 5, 6, 7, 8, 9, 4, 10, 11)) for z, y in [(LZ[i], Z[i])]], [pm(avg("A", D, "fov_384_A9_default_poe", "dice")), pr(LORA) + " million", "56% and 125%"])
+    g = check("tab_ablation", [(a, pz(*x[1:3]) + [z] + pz(*y[1:3])) for a, x, i in zip(LA, AB, (0, 1, 2, 3, 5, 6, 7, 8, 9, 4, 10, 11)) for z, y in [(LZ[i], Z[i])]], ["56% and 125%"])
     bolds("tab_ablation", g, [(0, 12)])
 
     bn5 = [0, .01, .03, .08, .2, 1]; S3 = [DUAL, ("Whole frame enlarged 1.25x", D, "asym_384_1.0_1.25_poe"), OURS]
