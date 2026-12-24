@@ -180,10 +180,10 @@ def main():
     W = [(n, [f4(avg(P, m, s, c)) for P in "AB" for c in TB]) for n, m, s in MAIN + [DUAL, OURS]]
     g = check("tab_toolbox", W); bolds("tab_toolbox", g, [(0, NM + 2)], (4, 9))
     per = lambda P, m, s: [f4([np.mean(val(P, m, s, k, u, "dice")) for k in range(3)]) for u in SETS[P]] + [f4(avg(P, m, s, "dice"))]
-    Q = [MAIN[11], MAIN[10], DUAL, OURS]
+    Q = [MAIN[11], MAIN[10], MAIN[12], DUAL, OURS]
     I = {n: c for n, c in WD}
     IR = [("Frames (with a polyp)", [f"{I[k][1]} ({I[k][2]})" for k in [x[0] for x in L[3:12]]] + ["--"]), ("Median polyp area", [I[k][3] for k in [x[0] for x in L[3:12]]] + ["--"])]
-    g = check("tab_per_centre", IR + [(n, per("A", m, s)) for n, m, s in Q] + [(n, ["--"] + per("B", m, s)) for n, m, s in Q]); bolds("tab_per_centre", g, [(2, 6), (6, 10)])
+    g = check("tab_per_centre", IR + [(n, per("A", m, s)) for n, m, s in Q] + [(n, ["--"] + per("B", m, s)) for n, m, s in Q]); bolds("tab_per_centre", g, [(2, 7), (7, 12)])
 
     xv = lambda P, m, sub, g, c, small=False: [np.mean([float(r[c]) for u in g for r in rows(P, m, sub, s, u) if not small or float(r["gt_area"]) < .01]) for s in range(3)]
     W = []

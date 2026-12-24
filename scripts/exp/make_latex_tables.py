@@ -239,13 +239,13 @@ def main():
     hm = f" & {st('Toolbox', 'Dice')} & {st('Structure', 'measure')} & {st('Alignment', 'measure')} & {st('Weighted', 'F-measure')} & {st('Mean absolute', 'error')}"
     table("tab_toolbox", "Secondary metrics on unseen sets.", "tab:toolbox", "lcccccccccc",
           r" & \multicolumn{5}{c}{Protocol A, nine unseen sets} & \multicolumn{5}{c}{Protocol B, eight unseen sets} \\" + "\n" + r"\cmidrule(lr){2-6}\cmidrule(lr){7-11}" + "\nModel" + hm * 2 + r" \\",
-          R, wide=True, rules=R3, sep=3, note="Toolbox Dice: Dice averaged over 256 thresholds, as in the public evaluation toolbox for polyp segmentation. "
+          R, wide=True, rules=R3, sep=3, note="Bold: best value of each column. For the mean absolute error, lower is better. Toolbox Dice: Dice averaged over 256 thresholds, as in the public evaluation toolbox for polyp segmentation. "
           "Alignment measure: mean enhanced-alignment measure. The mean absolute error uses all frames, the other metrics use the frames with a polyp.")
 
     # ---- 6 per centre
     cen = lambda P, b: [ms([f[f.set == u].dice.mean() for f in F[P, b]], False) for u in SETS[P]] + [ms(values(F[P, b], SETS[P]), False)]
-    R = [[lab[b]] + cen("A", b) for b in ("polyp_pvt_sa_swa", "plug_emcad_b2_sa_swa", "DUAL", "OURS")]
-    R2 = [[lab[b], "--"] + cen("B", b) for b in ("polyp_pvt_sa_swa", "plug_emcad_b2_sa_swa", "DUAL", "OURS")]
+    CB = ("polyp_pvt_sa_swa", "plug_emcad_b2_sa_swa", FULL, "DUAL", "OURS"); R = [[lab[b]] + cen("A", b) for b in CB]
+    R2 = [[lab[b], "--"] + cen("B", b) for b in CB]
     for c in range(1, 11):
         bold(R, c)
         if c > 1:
@@ -254,7 +254,7 @@ def main():
     rows = info + [r"\multicolumn{11}{l}{\textit{Protocol A}}"] + R + [r"\multicolumn{11}{l}{\textit{Protocol B (CVC-ClinicDB is training data)}}"] + R2
     table("tab_per_centre", "Mean Dice on each unseen set.", "tab:percentre", "lcccccccccc",
           "Model & " + " & ".join(st(*x) for x in [("CVC-", "ClinicDB"), ("CVC-", "ColonDB"), ("ETIS-", "LaribPolypDB")] + [("PolypGen", f"Center {i}") for i in range(1, 7)]) + r" & Average \\",
-          rows, wide=True, rules=(2, 7), sep=3, note="Median polyp area: share of the frame. The average gives each set the same weight.")
+          rows, wide=True, rules=(2, 8), sep=3, note="Bold: best value of each column. Median polyp area: share of the frame. The average gives each set the same weight.")
 
     # ---- 7 final test on PolypDB
     G = [["BKAI-WLI"], ["BKAI-BLI", "BKAI-FICE", "BKAI-LCI"], ["Karolinska-WLI"]]; R = []
@@ -297,9 +297,9 @@ def main():
     side = lambda i: " and ".join(f"{lead[P, i][0][0]:.4f} against {lead[P, i][1]:.4f} in Protocol {P}" for P in "AB")
     hm = f" & {st('Mean', 'Dice')} & {st('Intersection', 'over union')} & {st('Dice, polyps', r'below 1\%')} & {st('PolypDB,', 'mean Dice')}"
     table("tab_main", "Comparison with other networks on unseen sets and on PolypDB.", "tab:main", "lccccccccccc",
-          r" & & & & \multicolumn{4}{c}{Protocol A, nine unseen sets} & \multicolumn{4}{c}{Protocol B, eight unseen sets} \\" + "\n" + r"\cmidrule(lr){5-8}\cmidrule(lr){9-12}" + "\n"
+          r" & & & & \multicolumn{4}{c}{Protocol A, nine unseen sets and PolypDB} & \multicolumn{4}{c}{Protocol B, eight unseen sets and PolypDB} \\" + "\n" + r"\cmidrule(lr){5-8}\cmidrule(lr){9-12}" + "\n"
           + f"Model & {st('Parameters', '(millions)')} & {st('Operations', '(billions)')} & {st('Latency', '(milliseconds)')}" + hm * 2 + r" \\", R, wide=True, sep=2.5, rules=R3,
-          note=r"Mean Dice: mean $\pm$ standard deviation over three seeds. Our augmentation: strong augmentation and weight averaging. Full training strategy: also style perturbation and the signed-distance head. "
+          note=r"Bold: best value of each column. Mean Dice: mean $\pm$ standard deviation over three seeds. Our augmentation: strong augmentation and weight averaging. Full training strategy: also style perturbation and the signed-distance head. "
           r"Operations and latency: one frame of $384\times384$ pixels, NVIDIA RTX 4070 SUPER. $^{\mathrm{a}}$Timed without graph capture, which this network does not support. "
           rf"Paired Wilcoxon signed-rank test of TGZ-Net against each baseline on the unseen sets: largest $p$ over the three seeds is {tex_p(wa)} in Protocol A and {tex_p(wb)} in Protocol B. "
           rf"PolypDB: final test on 1000 white light frames, used once. On its two small additional sets, the best other model has a higher Dice than TGZ-Net: {side(1)} for 200 frames with other light modes, {side(2)} for 30 frames from Sweden.")
@@ -319,8 +319,8 @@ def main():
     m, s = ms(values(F["z", "default"], UA)); hh = f"Mean Dice & {st('Dice, polyps', r'below 1\%')}"
     table("tab_ablation", "Ablation study and zoom variants (Protocol A).", r"tab:ablation}\label{tab:zoom", "lcc@{\\hspace{14pt}}lcc".replace("\\\\", "\\"),
           rf"(a) Parts of TGZ-Net & {hh} & (b) Zoom variants & {hh} \\", rows, wide=True, sep=3, rules=(4, 6, 9),
-          note=r"Shared decoder: one decoder with low-rank adapters for each branch, 22.50 million parameters. $^{\mathrm{a}}$Convolutional branch only, with 56\% and 125\% more operations in this branch. "
-          rf"$^{{\mathrm{{b}}}}$Magnification from the predicted polyp area with reference area 0.05. The same rule at inference only gives {m:.4f}$\,\pm\,${s:.4f}. "
+          note=r"Bold: best value of each column. Shared decoder: one decoder with low-rank adapters for each branch, 22.50 million parameters. $^{\mathrm{a}}$Convolutional branch only, with 56\% and 125\% more operations in this branch. "
+          rf"$^{{\mathrm{{b}}}}$Magnification from the predicted polyp area with reference area 0.05. At inference only, this area gives {m:.4f}$\,\pm\,${s:.4f}. The row without a mark uses 0.09. "
           r"$^{\mathrm{c}}$Built from the networks and the zoom of this study, not the original method. One network guides its own zoom in a second pass.")
 
     # ---- spare tables (content already in a figure or merged above)

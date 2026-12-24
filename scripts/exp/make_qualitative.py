@@ -20,7 +20,7 @@ FRAMES = [("CVC-ColonDB", "images/341.png", "CVC-ColonDB\ntiny polyp (0.4%)"),
           ("ETIS-LaribPolypDB", "images/191.png", "ETIS-LaribPolypDB\nfailure case (0.1%)")]
 FRAMES = [FRAMES[int(i)] for i in os.environ.get("ROWS", "0,1,2,3").split(",")]  # the 12-page paper shows rows 0, 2, 3
 COL = {"Polyp-PVT+aug": "Polyp-PVT\n(our augmentation)", "EMCAD-B2+aug": "EMCAD-B2\n(our augmentation)",
-       "Dual (no zoom)": "Dual network\n(no zoom)", "Zoomed CNN input": "Zoomed\nconvolutional input",
+       "Dual (no zoom)": "Dual network\n(no zoom)", "Zoomed CNN input": "Zoomed\ninput",
        "TGZ-Net (ours)": "TGZ-Net\n(ours)", "Input + GT": "Input with\nground truth"}
 NAVY, RED = "#0f4a96", "#d62f30"
 MODELS = [("Polyp-PVT+aug", "polyp_pvt_sa_swa"), ("EMCAD-B2+aug", "plug_emcad_b2_sa_swa"), ("Dual (no zoom)", "dual_cnxf_sw_sdf_sa_swa")]
