@@ -1,0 +1,61 @@
+# data, weights, results and third-party code (see README: setup)
+/data/
+/weights/
+/runs/
+/results/
+/third_party/
+/configs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# paper, template and notes
+/paper/
+/docs/
+/*.md
+!/README.md
+
+# only the scripts below belong to the repository. Code for the architecture and workflow diagrams, for building the
+# paper, and early experiments stay local. A new script has to be added here.
+/scripts/*
+!/scripts/exp/
+!/scripts/setup_third_party.sh
+!/scripts/data_audit.py
+!/scripts/make_splits.py
+!/scripts/train.py
+!/scripts/run_queue.sh
+/scripts/exp/*
+!/scripts/exp/run_data.py
+!/scripts/exp/eval_all.py
+!/scripts/exp/asym_scale.py
+!/scripts/exp/fovea_zoom.py
+!/scripts/exp/fovea_single.py
+!/scripts/exp/extent_screen.py
+!/scripts/exp/fuse_screen.py
+!/scripts/exp/test_zoom_rules.py
+!/scripts/exp/bench384.py
+!/scripts/exp/best_check.py
+!/scripts/exp/cluster_test.py
+!/scripts/exp/repeat_check.py
+!/scripts/exp/ext_prepare.py
+!/scripts/exp/ext_eval.py
+!/scripts/exp/ext_results.py
+!/scripts/exp/false_marks.py
+!/scripts/exp/make_tables.py
+!/scripts/exp/make_latex_tables.py
+!/scripts/exp/verify_tables.py
+!/scripts/exp/make_figures.py
+!/scripts/exp/make_figures_column.py
+!/scripts/exp/make_qualitative.py
+
+# Python, editors, system, secrets
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.claude/
+.env
+.DS_Store
