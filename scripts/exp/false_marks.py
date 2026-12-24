@@ -1,6 +1,6 @@
 """False marks on the unseen frames without a polyp (all from PolypGen, the same frames in both protocols). Inference only.
 Per network, protocol and seed: does the mask mark at least one pixel, and which share of the frame does it mark?
-Same input size, precision, resizing and threshold as certipolyp.engine.trainer.evaluate. Every result is compared with the
+Same input size, precision, resizing and threshold as tgznet.engine.trainer.evaluate. Every result is compared with the
 saved per-frame file of the paper (column pred_empty).
 usage: python scripts/exp/false_marks.py   -> runs/analysis/false_marks/{frames,summary}.csv"""
 import contextlib, io, json, os, sys, time
@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
     from run_data import ROOT, UA, UB, NAME, BASE, DUAL
 sys.path.insert(0, f"{ROOT}/src")
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import PolypDataset, load_split
-from certipolyp.engine.trainer import eval_collate
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import PolypDataset, load_split
+from tgznet.engine.trainer import eval_collate
 
 OUT = f"{ROOT}/runs/analysis/false_marks"
 FULL = "plug_emcad_b2_sw_sdf_sa_swa"

@@ -1,5 +1,4 @@
 """No-training test of PVT-guided foveated zoom on a trained dual (PVT branch = guide, CNN branch = zoomed).
-Supersedes fovea_falsify.py (kept for the logged 2026-12-20 runs).
 usage: python scripts/exp/fovea_zoom.py RUN BASE [key=value ...]
 keys: aref (0.05; 0 = extent rule: no area, only the share fill of the axis and mmax)  fill (0.8)
        mmax (2.0) dil (65) k (17) mmin (1.0, M below this -> no zoom) fb (1.0, extra CNN input scale)
@@ -11,10 +10,10 @@ import json, os, sys
 import torch, torch.nn.functional as F
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{ROOT}/src'); sys.path.insert(0, f'{ROOT}/scripts')
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import load_split
-from certipolyp.engine.trainer import evaluate
-from certipolyp.models.fovea import fovea_grids, warp, fuse_logit, fuse_tag
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import load_split
+from tgznet.engine.trainer import evaluate
+from tgznet.models.fovea import fovea_grids, warp, fuse_logit, fuse_tag
 from run_data import summarise, UNSEEN
 import pandas as pd
 

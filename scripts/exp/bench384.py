@@ -2,8 +2,8 @@
 Zoom models are timed on their worst-case path (zoom always on). usage: python scripts/exp/bench384.py SIZE model [model ...]"""
 import os, sys, time, numpy as np, torch
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
-from certipolyp.baselines.registry import build
-from certipolyp.utils.misc import complexity
+from tgznet.baselines.registry import build
+from tgznet.utils.misc import complexity
 torch.backends.cudnn.benchmark = True
 size = int(sys.argv[1])
 def graph_time(m, x, dt, r, tag):

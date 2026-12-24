@@ -11,8 +11,6 @@ scikit-learn
 pandas
 pyyaml
 tqdm
-einops
-thop
 pysodmetrics
 pillow
 matplotlib

@@ -4,10 +4,10 @@ Score: mean Dice over both sizes and three seeds, at 384 px. No unseen set is re
 import json, os, sys, numpy as np, torch, torch.nn.functional as F
 from torch.utils.data import DataLoader
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")); sys.path.insert(0, f"{ROOT}/src")
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import load_split, PolypDataset
-from certipolyp.engine.trainer import eval_collate
-from certipolyp.models.fovea import fovea_grids, warp
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import load_split, PolypDataset
+from tgznet.engine.trainer import eval_collate
+from tgznet.models.fovea import fovea_grids, warp
 S = load_split(f"{ROOT}/splits/protocol_A.json"); V = {"off": None, "area .09 x2 (now)": dict(a_ref=.09, m_max=2.)}
 for m in (1.5, 2., 2.5, 3.):
     for f in (.7, .8, .9): V[f"extent {f:.1f} x{m}"] = dict(a_ref=None, m_max=m, fill=f)

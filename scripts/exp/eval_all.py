@@ -6,9 +6,9 @@ import json, os, sys
 import torch
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{ROOT}/src')
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import load_split
-from certipolyp.engine.trainer import evaluate
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import load_split
+from tgznet.engine.trainer import evaluate
 
 args = sys.argv[1:]
 size = int(args.pop(0))

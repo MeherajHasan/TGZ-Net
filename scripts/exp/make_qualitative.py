@@ -9,10 +9,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, f"{ROOT}/src")
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import PolypDataset, load_split
-from certipolyp.models import fovea as fv
-from certipolyp.models.fovea import warp
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import PolypDataset, load_split
+from tgznet.models import fovea as fv
+from tgznet.models.fovea import warp
 
 FRAMES = [("CVC-ColonDB", "images/341.png", "CVC-ColonDB\ntiny polyp (0.4%)"),
           ("ETIS-LaribPolypDB", "images/103.png", "ETIS-LaribPolypDB\nsmall polyp (1.8%)"),

@@ -1,8 +1,8 @@
 """Checks of the two zoom rules: run-name tokens, extent rule = the version tested as aref=99, inverse warp, identity cases."""
 import os, sys, torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src"))
-from certipolyp.baselines.registry import _fov_kw
-from certipolyp.models.fovea import fovea_grids, warp
+from tgznet.baselines.registry import _fov_kw
+from tgznet.models.fovea import fovea_grids, warp
 assert _fov_kw(["fovd65a09p0"]) == dict(dil=65, a_ref=.09, p_train=0.) and _fov_kw(["fovd65a05p50"]) == dict(dil=65, a_ref=.05, p_train=.5)
 assert _fov_kw(["fovd65a09p0g10"]) == dict(dil=65, a_ref=.09, p_train=0., gamma=1.) and _fov_kw(["fov"]) is True and _fov_kw(["sa"]) is False
 assert _fov_kw(["fovd65e80m20p0"]) == dict(dil=65, a_ref=None, fill=.8, m_max=2., p_train=0.)

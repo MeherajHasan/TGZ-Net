@@ -22,7 +22,7 @@ def dump_json(obj, path):
 @torch.no_grad()
 def complexity(model, size=352, device="cuda"):
     """Params (M) and GMACs at 1x3xSxS via torch's FlopCounterMode (counts conv/mm/bmm/SDPA; GMACs = FLOPs/2).
-    Latency/FPS is measured separately on an idle GPU by scripts/bench.py."""
+    Latency/FPS is measured separately on an idle GPU by scripts/exp/bench384.py."""
     from torch.utils.flop_counter import FlopCounterMode
 
     if hasattr(model, "fuse"):  # report the deployed (re-parameterised) network, without touching the trained one

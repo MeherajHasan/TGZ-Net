@@ -1,4 +1,4 @@
-"""Unified training / evaluation loop shared by all baselines and CertiPolyp."""
+"""Unified training / evaluation loop shared by all baselines and TGZ-Net."""
 import csv
 import math
 import os

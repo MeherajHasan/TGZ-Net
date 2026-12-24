@@ -3,8 +3,8 @@ JOB = protocol:run_name[:build_name[:tag]]  -> runs/P/run/seedS/eval_ext_s384[_t
 import json, os, sys, tempfile
 import pandas as pd, torch
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")); sys.path.insert(0, f"{ROOT}/src")
-from certipolyp.baselines.registry import build
-from certipolyp.engine.trainer import evaluate
+from tgznet.baselines.registry import build
+from tgznet.engine.trainer import evaluate
 mode, jobs = sys.argv[1], sys.argv[2:]
 S = json.load(open(f"{ROOT}/splits/external_polypdb.json"))["test"]; Q = json.load(open(f"{ROOT}/splits/protocol_A.json"))["test"]
 for j in jobs:

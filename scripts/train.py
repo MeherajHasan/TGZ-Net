@@ -10,10 +10,10 @@ import time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import torch  # noqa: E402
 
-from certipolyp.baselines.registry import build, check_pretrained  # noqa: E402
-from certipolyp.data.dataset import load_split  # noqa: E402
-from certipolyp.engine.trainer import evaluate, fit  # noqa: E402
-from certipolyp.utils.misc import complexity, dump_json, seed_all  # noqa: E402
+from tgznet.baselines.registry import build, check_pretrained  # noqa: E402
+from tgznet.data.dataset import load_split  # noqa: E402
+from tgznet.engine.trainer import evaluate, fit  # noqa: E402
+from tgznet.utils.misc import complexity, dump_json, seed_all  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 

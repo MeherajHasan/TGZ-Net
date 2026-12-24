@@ -77,7 +77,7 @@ TGZ-Net/
 │   ├── protocol_A.json           training on Kvasir-SEG
 │   ├── protocol_B.json           training on Kvasir-SEG and CVC-ClinicDB
 │   └── external_polypdb.json     final test on PolypDB
-├── src/certipolyp/               Python package (first name of the project)
+├── src/tgznet/                   Python package of TGZ-Net
 │   ├── models/
 │   │   ├── dual.py               both branches and their fusion
 │   │   ├── fovea.py              the guided zoom: warp and inverse warp
@@ -206,7 +206,7 @@ These scripts read the per-frame results in `runs/`, so the networks have to be 
 
 This project builds on the official code of [PraNet](https://github.com/DengPingFan/PraNet), [Polyp-PVT](https://github.com/DengPingFan/Polyp-PVT),
 [CASCADE](https://github.com/SLDGroup/CASCADE), [EMCAD](https://github.com/SLDGroup/EMCAD), [MEGANet](https://github.com/DinhHieuHoang/MEGANet) and
-[CFANet](https://github.com/taozh2017/CFANet). These are downloaded by the setup script. `src/certipolyp/models/pvtv2.py` comes from
+[CFANet](https://github.com/taozh2017/CFANet). These are downloaded by the setup script. `src/tgznet/models/pvtv2.py` comes from
 [PVT](https://github.com/whai362/PVT) (Apache License 2.0). We thank the owners of the datasets.
 
 ## Citation

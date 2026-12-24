@@ -6,10 +6,10 @@ import json, os, sys
 import torch, torch.nn.functional as F
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{ROOT}/src'); sys.path.insert(0, f'{ROOT}/scripts')
-from certipolyp.baselines.registry import build
-from certipolyp.data.dataset import load_split
-from certipolyp.engine.trainer import evaluate
-from certipolyp.models.fovea import fovea_grids, warp
+from tgznet.baselines.registry import build
+from tgznet.data.dataset import load_split
+from tgznet.engine.trainer import evaluate
+from tgznet.models.fovea import fovea_grids, warp
 from run_data import summarise, UNSEEN
 
 run, base = sys.argv[1], int(sys.argv[2])
