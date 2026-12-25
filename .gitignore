@@ -38,6 +38,7 @@
 !/scripts/exp/best_check.py
 !/scripts/exp/cluster_test.py
 !/scripts/exp/repeat_check.py
+!/scripts/exp/without_cvc300.py
 !/scripts/exp/ext_prepare.py
 !/scripts/exp/ext_eval.py
 !/scripts/exp/ext_results.py

@@ -186,6 +186,7 @@ All scripts are in `scripts/exp/`. Each one explains its options in its first li
 | `best_check.py` | TGZ-Net against every baseline on every averaged metric |
 | `cluster_test.py` | bootstrap over groups of similar frames, Wilcoxon test |
 | `repeat_check.py` | effect of repeated frames |
+| `without_cvc300.py` | lead and zoom gain without the 60 frames of CVC-300 |
 | `false_marks.py` | marks on frames without a polyp |
 | `ext_prepare.py`, `ext_eval.py`, `ext_results.py` | final test on PolypDB |
 

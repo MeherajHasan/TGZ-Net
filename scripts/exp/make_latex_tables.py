@@ -298,7 +298,7 @@ def main():
     table("tab_main", "Comparison with other networks on unseen sets and on PolypDB.", "tab:main", "lccccccccccc",
           r" & & & & \multicolumn{4}{c}{Protocol A, nine unseen sets and PolypDB} & \multicolumn{4}{c}{Protocol B, eight unseen sets and PolypDB} \\" + "\n" + r"\cmidrule(lr){5-8}\cmidrule(lr){9-12}" + "\n"
           + f"Model & {st('Parameters', '(millions)')} & {st('Operations', '(billions)')} & {st('Latency', '(milliseconds)')}" + hm * 2 + r" \\", R, wide=True, sep=2.5, rules=R3,
-          note=r"Mean Dice: mean $\pm$ standard deviation over three seeds. Our augmentation: strong augmentation and weight averaging. Full training strategy: also style perturbation and the signed-distance head. $^{\mathrm{a}}$Timed without graph capture.")
+          note=r"Mean Dice: mean $\pm$ standard deviation over three seeds. Weights of the ten published networks: best validation epoch in Protocol A, last epoch in Protocol B. Our augmentation: strong augmentation and weight averaging. Full training strategy: also style perturbation and the signed-distance head. $^{\mathrm{a}}$Timed without graph capture.")
     LA = [("Truncated PVT-v2-B2 branch alone", 0), ("ConvNeXt-Femto branch alone", 1), ("Dual network (both branches)", 2), (r"\textbf{Dual network + guided zoom (TGZ-Net)}", 3),
           ("Dual network, shared decoder", 4), ("Dual network, shared decoder + guided zoom", 5), ("TGZ-Net, output of the transformer branch", 6),
           ("TGZ-Net, output of the convolutional branch, no zoom", 7), ("TGZ-Net, output of the convolutional branch, zoom", 8),

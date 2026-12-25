@@ -37,13 +37,16 @@ def pareto():
     fig, a = plt.subplots(figsize=(COL1, 2.15)); pt = {m: (B[AUG.get(m, m)]["params_M"], mdice(frames("A", m, PLAIN, UA), UA)[0]) for m in BASE}
     for m, (x, d) in pt.items():
         if m in AUG:
-            a.plot([x, x], [pt[AUG[m]][1], d], color=CHAR, lw=0.7, zorder=2); a.scatter(x, d, s=24, facecolor="white", edgecolor=CHAR, linewidth=1.0, zorder=3); continue
+            a.plot([x, x], [pt[AUG[m]][1], d], color=CHAR, lw=0.7, zorder=2); a.scatter(x, d, s=36, facecolor="white", edgecolor=CHAR, linewidth=0.9, zorder=3); continue
         a.scatter(x, d, s=20, color=CHAR, edgecolor="white", linewidth=0.6, zorder=3); dx, dy, ha = L.get(NAME[m], (6, 0, "left"))
         a.annotate(NAME[m], (x, pt[inv[m]][1] if m in inv else d), xytext=(dx, dy), textcoords="offset points", fontsize=6.4, weight="normal", ha=ha, va="center")
+    F = "plug_emcad_b2_sw_sdf_sa_swa"; x = B["emcad_b2"]["params_M"]; d = mdice(frames("A", F, PLAIN, UA), UA)[0]; print("EMCAD-B2, full training strategy", round(x, 2), round(d, 4))
+    a.scatter(x, d, s=11, marker="^", color=RED, linewidth=0, zorder=5)  # small, so the ring of the same network 0.0027 below stays visible
     o = mdice(frames("A", DUAL, ZOOM, UA), UA)[0]; a.scatter(23.062, o, s=85, color=NAVY, edgecolor="white", linewidth=0.6, zorder=4, marker="*")
     a.annotate("TGZ-Net (ours)", (23.062, o), xytext=(0, 7), textcoords="offset points", fontsize=6.6, color=NAVY, weight="bold", ha="center")
     a.set_xlabel("Parameters (millions)"); a.set_ylabel("Mean Dice"); a.set_ylim(0.58, 0.87); a.set_xlim(0, 42)
-    a.legend(handles=[Line2D([], [], ls="", marker="o", color=CHAR, ms=4.5, label="Standard augmentation"), Line2D([], [], ls="", marker="o", mfc="white", mec=CHAR, ms=4.5, label="Our augmentation")],
+    a.legend(handles=[Line2D([], [], ls="", marker="o", color=CHAR, ms=4.5, label="Standard augmentation"), Line2D([], [], ls="", marker="o", mfc="white", mec=CHAR, ms=4.5, label="Our augmentation"),
+                      Line2D([], [], ls="", marker="^", color=RED, mew=0, ms=4, label="Full training strategy")],
              frameon=False, loc="center left", bbox_to_anchor=(0.0, 0.32), fontsize=6.4)
     fig.tight_layout(pad=0.3); save(fig, "fig_pareto_column")
 
