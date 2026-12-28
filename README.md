@@ -8,6 +8,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.3%2B-d62f30)
 ![Parameters](https://img.shields.io/badge/Parameters-23.06%20M-0f4a96)
 ![Task](https://img.shields.io/badge/Task-Polyp%20segmentation-4a4a4a)
+[![License](https://img.shields.io/badge/License-Apache%202.0-4a4a4a)](LICENSE)
 
 [Overview](#overview) |
 [Results](#results) |
@@ -212,4 +213,24 @@ This project builds on the official code of [PraNet](https://github.com/DengPing
 
 ## Citation
 
-The paper is in preparation. The citation will be added here.
+If you use this code, please cite the paper:
+
+```bibtex
+@article{hasan2026tgznet,
+  title   = {{TGZ-Net}: Transformer-Guided Size-Adaptive Zoom in a Hybrid Transformer-{CNN} Network for Cross-Center Polyp Segmentation},
+  author  = {Hasan, Meheraj and Hamim, Sultanul Arifeen and Che, Dunren and Mengistu, Tessema and Safran, Mejdl},
+  journal = {IEEE Open Journal of the Computer Society},
+  year    = {2026},
+  note    = {under review}
+}
+```
+
+Corresponding author: Mejdl Safran
+
+## License
+
+The code in this repository is released under the [Apache License 2.0](LICENSE).
+
+The setup script downloads the code of other projects, which keep their own terms. The decoder of TGZ-Net comes from EMCAD, whose
+[license](https://github.com/SLDGroup/EMCAD/blob/main/LICENSE) allows academic, research, experimental, and personal use but no commercial
+use. The complete network is therefore limited to these purposes. The datasets and the pretrained weights also have their own terms.

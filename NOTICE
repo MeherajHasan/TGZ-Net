@@ -1,0 +1,8 @@
+TGZ-Net
+Copyright 2026 The TGZ-Net authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+src/tgznet/models/pvtv2.py comes from PVT (https://github.com/whai362/PVT),
+which is licensed under the Apache License, Version 2.0. The registry
+decorators of timm were removed.
