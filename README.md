@@ -218,14 +218,12 @@ If you use this code, please cite the paper:
 ```bibtex
 @article{hasan2026tgznet,
   title   = {{TGZ-Net}: Transformer-Guided Size-Adaptive Zoom in a Hybrid Transformer-{CNN} Network for Cross-Center Polyp Segmentation},
-  author  = {Hasan, Meheraj and Hamim, Sultanul Arifeen and Che, Dunren and Mengistu, Tessema and Safran, Mejdl},
+  author  = {Hasan, Meheraj and Hamim, Sultanul Arifeen and Mridha, M. F. and Liew, Tze Hui},
   journal = {IEEE Open Journal of the Computer Society},
   year    = {2026},
   note    = {under review}
 }
 ```
-
-Corresponding author: Mejdl Safran
 
 ## License
 
