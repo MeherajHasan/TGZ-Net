@@ -9,13 +9,13 @@
 ![Parameters](https://img.shields.io/badge/Parameters-23.06%20M-0f4a96)
 ![Task](https://img.shields.io/badge/Task-Polyp%20segmentation-4a4a4a)
 
-[Overview](#overview) •
-[Results](#results) •
-[Code structure](#code-structure) •
-[Installation](#installation) •
-[Data](#data) •
-[Training](#training) •
-[Evaluation](#evaluation) •
+[Overview](#overview) |
+[Results](#results) |
+[Code structure](#code-structure) |
+[Installation](#installation) |
+[Data](#data) |
+[Training](#training) |
+[Evaluation](#evaluation) |
 [Tables and figures](#tables-and-figures)
 
 </div>
